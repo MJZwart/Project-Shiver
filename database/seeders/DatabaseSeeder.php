@@ -15,11 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::create([
+            'username' => 'Butje',
+            'password' => bcrypt('password'),
         ]);
+        User::create([
+            'username' => 'Loser',
+            'password' => bcrypt('password'),
+        ]);
+
+        $this->call([
+            PredictionSeeder::class,
+            BetSeeder::class,
+        ]);;
     }
 }
