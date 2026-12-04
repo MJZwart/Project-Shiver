@@ -17,7 +17,8 @@ class PredictionResource extends JsonResource
         return [
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at,
-            'user' => $this->user->username,
+            'username' => $this->user->username,
+            'userId' => $this->user_id,
             'title' => $this->title,
             'description' => $this->description,
             'conditionA' => $this->condition_a,

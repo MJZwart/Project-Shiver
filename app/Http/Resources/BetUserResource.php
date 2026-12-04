@@ -17,9 +17,10 @@ class BetUserResource extends JsonResource
         return [
             'createdAt' => $this->created_at,
             'username' => $this->user->username,
+            'userId' => $this->user_id,
             'betAmount' => $this->bet_amount / 100,
             // 'betItem' => $this->betItem,
-            'conditionA' => $this->condition_a,
+            'conditionA' => (bool)$this->condition_a,
         ];
     }
 }

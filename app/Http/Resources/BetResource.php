@@ -17,7 +17,7 @@ class BetResource extends JsonResource
         return [
             'createdAt' => $this->created_at,
             'confirmedAt' => $this->updated_at, // TODO This assumes it only ever updates when it confirms
-            'confirmed' => $this->confirmed,
+            'confirmed' => (bool)$this->confirmed,
             'betUsers' => BetUserResource::collection($this->users),
         ];
     }
