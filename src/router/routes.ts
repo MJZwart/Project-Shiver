@@ -2,11 +2,15 @@ import Hidden from "../auth/Hidden.vue";
 import Login from "../auth/Login.vue";
 import Register from "../auth/Register.vue";
 import NumberGoUp from "../components/NumberGoUp.vue";
+import Dashboard from "../dashboard/Dashboard.vue";
 
 export const routes = [
     {
         path: '/',
-        component: NumberGoUp,
+        component: Dashboard,
+        meta: {
+            auth: true,
+        },
     },
     {
         path: '/register',
@@ -17,8 +21,8 @@ export const routes = [
         component: Login,
     },
     {
-        path: '/hidden',
-        component: Hidden,
+        path: '/dashboard',
+        component: Dashboard,
         meta: {
             auth: true,
         }
