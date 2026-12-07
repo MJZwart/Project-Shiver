@@ -2,11 +2,11 @@
     <div flex flex-row>
         <div flex flex-col w-full items-center b-1 b-black b-solid>
             <span>{{ conditionAUser?.username }}</span>
-            <span>€{{ conditionAUser?.betAmount }}</span>
+            <span>{{ conditionAUser?.betAmount ? `€${conditionAUser?.betAmount}` : 'Accept this bet' }}</span>
         </div>
         <div flex flex-col w-full items-center b-1 b-black b-solid>
             <span>{{ conditionBUser?.username }}</span>
-            <span>€{{ conditionBUser?.betAmount }}</span>
+            <span>{{ conditionBUser?.betAmount ? `€${conditionBUser?.betAmount}` : 'Accept this bet' }}</span>
         </div>
     </div>
 </template>

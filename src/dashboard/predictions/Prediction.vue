@@ -8,6 +8,7 @@
         </div>
         <div w-full>
             <Bet v-for="bet in prediction.bets" :bet />
+            <div v-if="prediction.bets.length === 0" flex w-full justify-center>No bets yet, go bet on it.</div>
         </div>
     </div>
 </template>
