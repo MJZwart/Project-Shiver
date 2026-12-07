@@ -9,10 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Bet extends Model
 {
-    // public $fillable = [
-    //     'prediction_id',
-    // ];
-
     public function prediction(): BelongsTo
     {
         return $this->belongsTo(Prediction::class);

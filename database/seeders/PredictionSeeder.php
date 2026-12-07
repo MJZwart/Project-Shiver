@@ -47,7 +47,6 @@ class PredictionSeeder extends Seeder
             ]);
             array_push($predictions, $prediction->toArray());
         }
-        // dd($predictions);
         Prediction::insert($predictions);
     }
 }
