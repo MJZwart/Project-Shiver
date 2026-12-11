@@ -1,21 +1,14 @@
 <template>
     <div>
         <slot />
-        <div v-for="message in httpError" c-red>{{ message }}</div>
+        <div v-for="message in getError(name)" c-palette-yellow-4>{{ message }}</div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import { errorBag } from '../../http';
+import { getError } from '../../http';
 
-const { formComponent } = defineProps<{
-    formComponent: string
+const { name } = defineProps<{
+    name: string
 }>()
-
-const httpError = computed(() => {
-    if (!errorBag.value) return;
-
-    return errorBag.value[formComponent] ?? ''
-})
 </script>

@@ -1,11 +1,11 @@
 <template>
     <div flex flex-row p-2.5 bg-white bg-opacity-05 w-full>
-        <div>
-            <router-link to="/">Project Shiver</router-link>
-            <router-link v-if="isLoggedIn" to="/hidden">Auth test page</router-link>
+        <div flex gap-3>
+            <router-link to="/">Dashboard</router-link>
+            <router-link v-if="isLoggedIn" to="/predict">Predict</router-link>
         </div>
 
-        <div ml-auto flex gap-2>
+        <div ml-auto flex gap-3>
             <router-link v-if="!isLoggedIn" to="/login">Login</router-link>
             <router-link v-if="!isLoggedIn" to="/register">Register</router-link>
             <a v-if="isLoggedIn" @click="logout" cursor-pointer>Logout</a>

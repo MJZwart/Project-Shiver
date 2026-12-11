@@ -42,6 +42,18 @@ type httpError = {
 // Maybe-todo?: Currently, a separate errorMessagesBag seems superfluous, any additional formatting for messages can be done in the error message container itself
 export const errorBag = ref<httpError>({})
 
+export const getError = (name: string) => {
+    if (!errorBag.value) return;
+
+    return errorBag.value[name] ?? ''
+}
+
+export const hasError = (name: string) => {
+    if (!errorBag.value) return;
+
+    return errorBag.value[name] !== undefined;
+}
+
 export const emptyErrorBag = () => {
     errorBag.value = {};
 }

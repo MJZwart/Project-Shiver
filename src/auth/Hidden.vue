@@ -1,4 +1,5 @@
 <template>
+    <!-- TODO DELETE -->
     <PokeAnimation v-for="paw in pawsShown" :username="paw" />
     <div flex flex-col items-center>
         Hidden until logged in. Can delete this file when any other page is created.
