@@ -5,6 +5,7 @@ export default defineConfig({
     shortcuts: {
         'card': 'bg-white bg-opacity-03 rounded-xl shadow p-4',
         'gradient-primary': 'bg-gradient-to-r from-palette-blue-6 to-palette-orange-6 shadow-inner',
+        'big-button': 'py-3 px-6 rounded-lg bg-gradient-to-br from-palette-orange-5 to-palette-blue-5 shadow-inner shadow-md font-size-lg c-palette-yellow-2 font-bold border-solid border-3 border-palette-yellow-4 hover:to-palette-blue-4 hover:c-palette-yellow-1 hover:border-palette-yellow-3 transition duration-0',
     },
     theme: {
         colors: {

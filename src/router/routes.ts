@@ -3,6 +3,7 @@ import Login from "../auth/Login.vue";
 import Register from "../auth/Register.vue";
 import NumberGoUp from "../components/NumberGoUp.vue";
 import Dashboard from "../dashboard/Dashboard.vue";
+import NewPrediction from "../dashboard/predictions/NewPrediction.vue";
 
 export const routes = [
     {
@@ -27,4 +28,11 @@ export const routes = [
             auth: true,
         }
     },  
+    { 
+        path: '/predict',
+        component: NewPrediction,
+        meta: {
+            auth: true,
+        }
+    },
 ];
