@@ -19,13 +19,13 @@ export const unsetUser = () => {
 export const login = async (credentials: Credentials) => {
     const { data } = await http.post('/api/login', credentials);
     user.value = data.data;
-    router.push('/hidden'); // TODO Redirect to dashboard (#18)
+    router.push('/');
 }
 
 export const register = async (credentials: NewUserCredentials) => {
     const { data } = await http.post('/api/register', credentials);
     user.value = data.data;
-    router.push('/hidden'); // TODO Redirect to dashboard (#18)
+    router.push('/');
 }
 
 export const me = async() => {
