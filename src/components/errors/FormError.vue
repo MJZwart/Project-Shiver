@@ -1,7 +1,7 @@
 <template>
     <div>
         <slot />
-        <div v-for="message in getError(name)" c-palette-yellow-4>{{ message }}</div>
+        <div v-for="message in getError(name)" c-palette-yellow-4 text-sm font-100>{{ message }}</div>
     </div>
 </template>
 

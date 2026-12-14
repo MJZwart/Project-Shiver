@@ -1,4 +1,4 @@
-import './assets/main.css';
+import './assets/base.css';
 import './websockets.ts';
 import 'uno.css';
 import './http.ts';
