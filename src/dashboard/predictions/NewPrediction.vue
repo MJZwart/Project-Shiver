@@ -8,12 +8,16 @@
             <BaseInput name="description" title="Description"
                 description="If the title isn't clear enough, describe your prediction in more detail."
                 v-model="newPrediction.description" />
-            <BaseInput name="condition_a" title="One outcome"
+            <BaseInput name="conditionA" title="One outcome"
                 description="Describe one of two possible outcomes of this prediction."
-                v-model="newPrediction.condition_a" />
-            <BaseInput name="condition_b" title="Other outcome"
+                v-model="newPrediction.conditionA" />
+            <BaseInput name="conditionB" title="Other outcome"
                 description="Describe the other of two possible outcomes of this prediction."
-                v-model="newPrediction.condition_a" />
+                v-model="newPrediction.conditionB" />
+            <BaseDatepicker name="deadline" title="Deadline"
+                description="The date at which betting will close and a winner can be chosen."
+                v-model="newPrediction.deadline" />
+            <button big-button type="submit" mt-4>Submit</button>
         </form>
     </div>
 </template>
@@ -21,17 +25,22 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import BaseInput from '../../components/input/BaseInput.vue';
+import BaseDatepicker from '../../components/input/BaseDatepicker.vue';
+import { http } from '../../http.ts';
+import type { NewPrediction } from '../types';
 
-
-const newPrediction = ref({
+const emptyPrediction: NewPrediction = {
     title: '',
     description: '',
-    condition_a: '',
-    condition_b: '',
+    conditionA: '',
+    conditionB: '',
     deadline: '',
-});
+};
 
-const submit = () => {
+const newPrediction = ref<NewPrediction>(emptyPrediction);
 
+const submit = async () => {
+    const { data } = await http.post('/api/prediction', newPrediction.value);
+    // TODO Redirect to new prediction's page, and possibly only return the ID of the new prediction for this. #36
 }
 </script>

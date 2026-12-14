@@ -5,7 +5,7 @@
         </label>
         <span v-if="description" text-sm font-100>{{ description }}</span>
         <input :id="name" v-model="model" p-1.75 bg-palette-grey-6 rounded-md
-            :class="{ 'border-palette-yellow-4': hasError(name) }" border-palette-blue-4 />
+            :class="{ 'border-palette-yellow-4': hasError(name) }" border-palette-blue-4 c-palette-grey-2 />
     </FormError>
 </template>
 
