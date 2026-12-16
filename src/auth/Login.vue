@@ -1,33 +1,19 @@
 <template>
-    <form @submit.prevent="submitLogin" flex flex-col items-center>
-        <h3>Login</h3>
+    <form @submit.prevent="submitLogin" flex flex-col items-center w-md>
+        <h1>Login</h1>
 
-        <FormError form-component="username">
-            <div flex flex-col items-center>
-                <label for="username">
-                    Username
-                </label>
-                <input id="username" v-model="credentials.username" />
-            </div>
-        </FormError>
+        <BaseInput v-model="credentials.username" name="username" title="Username" w-full />
 
-        <FormError form-component="password">
-            <div flex flex-col items-center>
-                <label for="password">
-                    Password
-                </label>
-                <input id="password" type="password" v-model="credentials.password" />
-            </div>
-        </FormError>
+        <BaseInput v-model="credentials.password" name="password" title="Password" w-full />
 
-        <button type="submit">Login</button>
+        <button type="submit" big-button w-full mt-4>Login</button>
     </form>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
 import { login } from './auth';
-import FormError from '../components/errors/FormError.vue';
+import BaseInput from '../components/input/BaseInput.vue';
 
 const credentials = ref({
     username: "",
