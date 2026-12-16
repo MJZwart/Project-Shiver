@@ -28,6 +28,7 @@ import BaseInput from '../../components/input/BaseInput.vue';
 import BaseDatepicker from '../../components/input/BaseDatepicker.vue';
 import { http } from '../../http.ts';
 import type { NewPrediction } from '../types';
+import router from '../../router/router.ts';
 
 const emptyPrediction: NewPrediction = {
     title: '',
@@ -41,6 +42,6 @@ const newPrediction = ref<NewPrediction>(emptyPrediction);
 
 const submit = async () => {
     const { data } = await http.post('/api/prediction', newPrediction.value);
-    // TODO Redirect to new prediction's page, and possibly only return the ID of the new prediction for this. #36
+    router.push(`/prediction/${data}`)
 }
 </script>
