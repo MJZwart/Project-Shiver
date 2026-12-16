@@ -1,6 +1,7 @@
 <template>
     <div flex flex-col items-center>
-        <h4>Dashboard</h4>
+        <h2>Dashboard</h2>
+        <router-link big-button to="/predict">Create new prediction</router-link>
         <PredictionEl v-for="prediction in predictions" :prediction />
     </div>
 </template>

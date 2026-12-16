@@ -1,12 +1,12 @@
 <template>
-    <div flex flex-row>
-        <div flex flex-col w-full items-center b-1 b-black b-solid>
+    <div flex flex-row gradient-primary>
+        <div flex w-full justify-between items-center b-1 b-black b-solid p-2>
             <span>{{ conditionAUser?.username }}</span>
             <span>{{ conditionAUser?.betAmount ? `€${conditionAUser?.betAmount}` : 'Accept this bet' }}</span>
         </div>
-        <div flex flex-col w-full items-center b-1 b-black b-solid>
-            <span>{{ conditionBUser?.username }}</span>
+        <div flex w-full justify-between items-center b-1 b-black b-solid p-2>
             <span>{{ conditionBUser?.betAmount ? `€${conditionBUser?.betAmount}` : 'Accept this bet' }}</span>
+            <span>{{ conditionBUser?.username }}</span>
         </div>
     </div>
 </template>

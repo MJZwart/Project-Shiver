@@ -12,6 +12,8 @@ export interface Prediction {
     bets: Bet[],
 }
 
+export type NewPrediction = Omit<Prediction, 'createdAt' | 'updatedAt' | 'userId' | 'username' | 'conditionAWinner' | 'bets'>;
+
 export interface Bet {
     createdAt: string,
     confirmedAt: string,

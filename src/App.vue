@@ -1,6 +1,6 @@
 <template>
   <NavBar />
-  <div>
+  <div flex flex-col items-center>
     <router-view />
   </div>
   <ErrorFooter />
