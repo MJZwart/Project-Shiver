@@ -1,4 +1,5 @@
 export interface Prediction {
+    id: number,
     createdAt: string,
     updatedAt: string,
     userId: number,

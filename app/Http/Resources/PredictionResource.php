@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,8 +16,9 @@ class PredictionResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'createdAt' => $this->created_at,
-            'updatedAt' => $this->updated_at,
+            'id' => $this->id,
+            'createdAt' => new Carbon($this->created_at)->toDateTimeString(),
+            'updatedAt' => new Carbon($this->updated_at)->toDateTimeString(),
             'username' => $this->user->username,
             'userId' => $this->user_id,
             'title' => $this->title,
