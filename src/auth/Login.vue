@@ -4,7 +4,7 @@
 
         <BaseInput v-model="credentials.username" name="username" title="Username" w-full />
 
-        <BaseInput v-model="credentials.password" name="password" title="Password" w-full />
+        <BaseInput v-model="credentials.password" name="password" title="Password" type="password" w-full />
 
         <button type="submit" big-button w-full mt-4>Login</button>
     </form>
