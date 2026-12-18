@@ -1,36 +1,22 @@
 <template>
-    <form flex flex-col items-center @submit.prevent="submitRegister">
-        <h3>Register new account</h3>
+    <form flex flex-col items-center @submit.prevent="submitRegister" w-md>
+        <h1>Register new account</h1>
 
-        <FormError form-component="username">
-            <label for="username">
-                Username
-            </label>
-            <input id="username" v-model="credentials.username" />
-        </FormError>
+        <BaseInput v-model="credentials.username" name="username" title="Username" w-full />
 
-        <FormError form-component="password">
-            <label for="password">
-                Password
-            </label>
-            <input id="password" type="password" v-model="credentials.password" />
-        </FormError>
+        <BaseInput v-model="credentials.password" name="password" title="Password" type="password" w-full />
 
-        <FormError form-component="password_confirmation">
-            <label for="password-confirmation">
-                Repeat password
-            </label>
-            <input id="password-confirmation" type="password" v-model="credentials.password_confirmation" />
-        </FormError>
+        <BaseInput v-model="credentials.password" name="password_confirmation" title="Repeat password" type="password"
+            w-full />
 
-        <button type="submit">Register</button>
+        <button type="submit" big-button w-full mt-4>Register</button>
     </form>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
 import { register } from './auth';
-import FormError from '../components/errors/FormError.vue';
+import BaseInput from '../components/input/BaseInput.vue';
 
 const createNewCredentials = () => {
     return {
