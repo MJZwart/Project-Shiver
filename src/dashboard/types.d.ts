@@ -19,11 +19,21 @@ export interface Bet {
     betUsers: BetUser[],
 }
 
+export interface BetItem {
+    createdAt: string,
+    id: number,
+    createdBy: string,
+    heldBy: string,
+    title: string,
+    description: string,
+    value: number,
+}
+
 export interface BetUser {
     createdAt: string,
     userId: number,
     username: string,
-    betAmount: number,
+    betAmount: number, // Should this be nullable? Not sure we'd want any logic revolving around this being null
+    betItem: BetItem | null
     conditionA: boolean,
-    // betItem
 }

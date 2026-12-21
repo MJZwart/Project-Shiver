@@ -18,8 +18,9 @@ class BetUserResource extends JsonResource
             'createdAt' => $this->created_at,
             'username' => $this->user->username,
             'userId' => $this->user_id,
-            'betAmount' => $this->bet_amount / 100,
+            'betAmount' => $this->bet_amount / 100, // TODO Fix when this is null (how does this not even crash yet)
             // 'betItem' => $this->betItem,
+            'betItem' => new BetItemResource($this->betItem),
             'conditionA' => (bool)$this->condition_a,
         ];
     }

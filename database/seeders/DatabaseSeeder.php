@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
+            BetItemSeeder::class,
             PredictionSeeder::class,
             BetSeeder::class,
         ]);;

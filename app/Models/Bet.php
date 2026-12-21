@@ -19,8 +19,4 @@ class Bet extends Model
         return $this->hasMany(BetUser::class);
     }
 
-    // public function betItem(): HasOne
-    // {
-    //     return $this->hasOne(BetItem::class);
-    // }
 }

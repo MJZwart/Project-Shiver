@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -29,4 +30,15 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function createdBetItems(): HasMany
+    {
+        return $this->hasMany(BetItem::class, 'created_by_user_id', 'id');
+    }
+
+    public function heldBetItems(): HasMany
+    {
+        return $this->hasMany(BetItem::class, 'held_by_user_id', 'id');
+    }
+
 }

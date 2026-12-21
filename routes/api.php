@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BaseController;
+use App\Http\Controllers\BetItemController;
 use App\Http\Controllers\PokeController;
 use App\Http\Controllers\PredictionController;
 use Illuminate\Support\Facades\Route;
@@ -26,5 +27,8 @@ Route::group(['middleware' => ['auth']], function() {
 Route::group(['middleware' => ['auth']], function() {
     Route::controller(PredictionController::class)->group(function() {
         Route::get('/predictions', 'index');
+    });
+    Route::controller(BetItemController::class)->group(function() {
+        Route::get('/betitems', 'index');
     });
 });

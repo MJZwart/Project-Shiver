@@ -35,6 +35,21 @@ class BetSeeder extends Seeder
             'condition_a' => false,
         ]);
 
+        $confirmedItemBet = $prediction->bets()->create(['confirmed' => true]);
+
+        $confirmedItemBet->users()->create([
+            'bet_id' => $confirmedItemBet->id,
+            'user_id' => $userButje->id,
+            'bet_item_id' => $userButje->heldBetItems->first()->id,
+            'condition_a' => true,
+        ]);
+        $confirmedItemBet->users()->create([
+            'bet_id' => $confirmedItemBet->id,
+            'user_id' => $userLoser->id,
+            'bet_item_id' => $userLoser->heldBetItems->first()->id,
+            'condition_a' => false,
+        ]);
+
         $unconfirmedBet = $prediction->bets()->create(['confirmed' => false]);
 
         $unconfirmedBet->users()->create([
