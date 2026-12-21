@@ -27,6 +27,7 @@ Route::group(['middleware' => ['auth']], function() {
 Route::group(['middleware' => ['auth']], function() {
     Route::controller(PredictionController::class)->group(function() {
         Route::get('/predictions', 'index');
+        Route::post('/prediction', 'createPrediction');
     });
     Route::controller(BetItemController::class)->group(function() {
         Route::get('/betitems', 'index');
