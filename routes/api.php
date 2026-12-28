@@ -26,6 +26,7 @@ Route::group(['middleware' => ['auth']], function() {
 Route::group(['middleware' => ['auth']], function() {
     Route::controller(PredictionController::class)->group(function() {
         Route::get('/predictions', 'index');
+        Route::get('/prediction/{prediction}', 'getPrediction');
         Route::post('/prediction', 'createPrediction');
     });
 });

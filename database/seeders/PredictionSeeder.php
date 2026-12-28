@@ -38,6 +38,7 @@ class PredictionSeeder extends Seeder
         $predictions = [];
         for($i = 0 ; $i < count($titles) ; $i++) {
             $prediction = new Prediction([
+                'created_by' => new Carbon(),
                 'user_id' => $userButje->id,
                 'title' => $titles[$i],
                 'description' => $descriptions[$i],

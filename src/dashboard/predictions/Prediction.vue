@@ -1,5 +1,5 @@
 <template>
-    <div flex flex-col m-2 w-4xl items-center card>
+    <div flex flex-col m-2 w-4xl items-center card @click="seeDetails" cursor-pointer>
         <h2>{{ prediction.title }}</h2>
         <span>{{ prediction.description }}</span>
         <div flex flex-row w-full gradient-primary>
@@ -16,9 +16,13 @@
 </template>
 
 <script setup lang="ts">
+import router from '../../router/router.ts';
 import type { Prediction } from '../types';
 import Bet from './Bet.vue';
 
 const { prediction } = defineProps<{ prediction: Prediction }>();
 
+const seeDetails = () => {
+    router.push(`/prediction/${prediction.id}`)
+}
 </script>

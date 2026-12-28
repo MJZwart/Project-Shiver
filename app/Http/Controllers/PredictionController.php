@@ -16,6 +16,11 @@ class PredictionController extends Controller
         return PredictionResource::collection(Prediction::with('bets', 'bets.users')->get());
     }
 
+    public function getPrediction(Prediction $prediction) 
+    {
+        return new PredictionResource($prediction);
+    }
+
     public function createPrediction(CreatePredictionRequest $request)
     {
         $validated = $request->validated();

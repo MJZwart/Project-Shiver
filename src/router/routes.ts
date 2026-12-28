@@ -4,6 +4,7 @@ import Register from "../auth/Register.vue";
 import NumberGoUp from "../components/NumberGoUp.vue";
 import Dashboard from "../dashboard/Dashboard.vue";
 import NewPrediction from "../dashboard/predictions/NewPrediction.vue";
+import PredictionDetails from "../dashboard/predictions/PredictionDetails.vue";
 
 export const routes = [
     {
@@ -34,5 +35,12 @@ export const routes = [
         meta: {
             auth: true,
         }
+    },
+    {
+        path: '/prediction/:id',
+        component: PredictionDetails,
+        meta: {
+            auth: true,
+        },
     },
 ];
