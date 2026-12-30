@@ -15,7 +15,9 @@ class WalletResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-
+            'balance' => $this->balance / 100,
+            'creditCardSwipes' => $this->credit_card_swipes,
+            'generationalDebt' => $this->generational_debt,
         ];
     }
 }

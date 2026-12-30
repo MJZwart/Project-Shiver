@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BaseController;
 use App\Http\Controllers\PokeController;
 use App\Http\Controllers\PredictionController;
+use App\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,5 +29,8 @@ Route::group(['middleware' => ['auth']], function() {
         Route::get('/predictions', 'index');
         Route::get('/prediction/{prediction}', 'getPrediction');
         Route::post('/prediction', 'createPrediction');
+    });
+    Route::controller(WalletController::class)->group(function() {
+        Route::get('/wallet', 'getWallet');
     });
 });
