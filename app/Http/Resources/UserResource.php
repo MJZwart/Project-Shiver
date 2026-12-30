@@ -17,6 +17,7 @@ class UserResource extends JsonResource
         return [
             'username' => $this->username,
             'id' => $this->id,
+            'balance' => $this->wallet->balance / 100,
         ];
     }
 }
