@@ -14,4 +14,16 @@ class WalletController extends Controller
 
         return new WalletResource($user->wallet);
     }
+
+    public function topUpBalance()
+    {
+        $user = Auth::user();
+        $wallet = $user->wallet;
+        $wallet->balance += 250;
+        $wallet->credit_card_swipes++;
+        $wallet->generational_debt += 250;
+        $wallet->save();
+
+        return new WalletResource($user->wallet);
+    }
 }

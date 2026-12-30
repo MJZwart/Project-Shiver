@@ -17,7 +17,7 @@ class WalletResource extends JsonResource
         return [
             'balance' => $this->balance / 100,
             'creditCardSwipes' => $this->credit_card_swipes,
-            'generationalDebt' => $this->generational_debt,
+            'generationalDebt' => $this->generational_debt / 100,
         ];
     }
 }

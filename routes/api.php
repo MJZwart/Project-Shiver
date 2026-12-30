@@ -32,5 +32,6 @@ Route::group(['middleware' => ['auth']], function() {
     });
     Route::controller(WalletController::class)->group(function() {
         Route::get('/wallet', 'getWallet');
+        Route::post('/wallet', 'topUpBalance');
     });
 });
