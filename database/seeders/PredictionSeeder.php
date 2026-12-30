@@ -38,7 +38,7 @@ class PredictionSeeder extends Seeder
         $predictions = [];
         for($i = 0 ; $i < count($titles) ; $i++) {
             $prediction = new Prediction([
-                'created_by' => new Carbon(),
+                'created_at' => Carbon::now()->toDateTimeString(),
                 'user_id' => $userButje->id,
                 'title' => $titles[$i],
                 'description' => $descriptions[$i],
@@ -46,7 +46,7 @@ class PredictionSeeder extends Seeder
                 'condition_b' => 'No',
                 'deadline' => $deadlines[$i],
             ]);
-            array_push($predictions, $prediction->toArray());
+            $predictions[] = $prediction->getAttributes();
         }
         Prediction::insert($predictions);
     }

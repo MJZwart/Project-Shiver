@@ -40,3 +40,8 @@ export const logout = async () => {
     router.push('/login');
     // TODO Redirect to wherever the landing page for logged out users should be (#18)
 }
+
+export const updateUserBalance = (newBalance: number) => {
+    if (!user.value) return;
+    user.value.balance = newBalance;
+}
